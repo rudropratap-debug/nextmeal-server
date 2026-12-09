@@ -9,15 +9,17 @@ const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
 
-// Middleware
-const allowedOrigins = [
-    "http://localhost:5173",
-    process.env.CLIENT_URL
-].filter(Boolean);
+// CORS configuration
+const corsOptions = {
+    origin: [
+        "http://localhost:5173",
+        "https://nextmeal-client.vercel.app"
+    ],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+};
 
-app.use(cors({
-    origin: allowedOrigins
-}));
+app.use(cors(corsOptions));
 
 app.use(express.json());
 
